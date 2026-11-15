@@ -21,7 +21,7 @@
   "license": "MIT",
   "author": "franlol",
   "type": "module",
-  "main": "index.ts",
+  "main": "dist/index.js",
   "exports": {
     ".": "./index.ts"
   },
@@ -46,5 +46,6 @@
   },
   "engines": {
     "node": ">=18.0.0"
-  }
+  },
+  "module": "dist/index.js"
 }
