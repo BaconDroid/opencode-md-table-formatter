@@ -48,9 +48,17 @@ describe("plugin definition", () => {
   })
 
   test("instruction states the alignment rules the formatter enforces", () => {
-    expect(TABLE_INSTRUCTION).toContain("aligned columns")
-    expect(TABLE_INSTRUCTION).toContain(":---, :--:, ---:")
+    expect(TABLE_INSTRUCTION).toContain("display width")
+    expect(TABLE_INSTRUCTION).toContain(":---")
+    expect(TABLE_INSTRUCTION).toContain(":--:")
+    expect(TABLE_INSTRUCTION).toContain("---:")
     expect(TABLE_INSTRUCTION).toContain("\\|")
     expect(TABLE_INSTRUCTION).toContain("CJK")
+    expect(TABLE_INSTRUCTION).toContain("2")
+  })
+
+  test("instruction stays a single line so it costs little per request", () => {
+    expect(TABLE_INSTRUCTION).not.toContain("\n")
+    expect(TABLE_INSTRUCTION.length).toBeLessThanOrEqual(200)
   })
 })

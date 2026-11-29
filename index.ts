@@ -7,16 +7,11 @@ export { formatMarkdownTables } from "./table-formatter.ts"
  *
  * OpenCode 2 has no hook that rewrites completed assistant text, so this
  * instruction is the only mechanism left for the plugin: the model aligns the
- * tables it emits instead of the plugin aligning them afterwards.
+ * tables it emits instead of the plugin aligning them afterwards. It is paid
+ * for on every request, so it stays a single compact line.
  */
-export const TABLE_INSTRUCTION = [
-  "Format every markdown table you output with aligned columns:",
-  "- compute each column's display width across header, separator, and body rows",
-  "- pad every cell with spaces to that width, honoring alignment (:---, :--:, ---:)",
-  "- keep the separator row's dashes at the full column width",
-  "- escape literal pipes inside a cell as \\| so they are not read as delimiters",
-  "- count wide characters (CJK, emoji) as two columns",
-].join("\n")
+export const TABLE_INSTRUCTION =
+  "Markdown tables: pad every cell to its column display width (CJK and emoji count as 2), honor :---, :--: and ---:, keep separator dashes at full width, escape literal pipes as \\|."
 
 export default Plugin.define({
   id: "md-table-formatter",

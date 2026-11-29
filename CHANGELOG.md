@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- The per-request table instruction is now a single line (~48 tokens instead of
+  ~111). It is appended to the system parts on every request, including
+  tool-driven continuations, so its length is a direct per-turn cost. The
+  alignment rules are unchanged; only the wording is more compact.
+
 ## [2.0.0] - 2026-11-03
 
 ### Changed

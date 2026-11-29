@@ -52,13 +52,15 @@ During `setup`, the plugin registers one session `context` hook. Before each
 model request, the hook appends this instruction to the system parts:
 
 ```
-Format every markdown table you output with aligned columns:
-- compute each column's display width across header, separator, and body rows
-- pad every cell with spaces to that width, honoring alignment (:---, :--:, ---:)
-- keep the separator row's dashes at the full column width
-- escape literal pipes inside a cell as \| so they are not read as delimiters
-- count wide characters (CJK, emoji) as two columns
+Markdown tables: pad every cell to its column display width (CJK and emoji
+count as 2), honor :---, :--: and ---:, keep separator dashes at full width,
+escape literal pipes as \|.
 ```
+
+It is a single line because it is paid for on every request, including
+tool-driven continuations. At ~48 tokens it is roughly half the cost of the
+five-bullet wording it replaced, and the model follows the compact form as
+reliably.
 
 Because it is a `context` hook, it applies to the agent loop, including
 tool-driven continuations. It changes only the outgoing request, never persisted
